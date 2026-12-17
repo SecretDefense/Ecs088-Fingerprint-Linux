@@ -1,0 +1,11 @@
+[Unit]
+Description=Rattache le capteur d'empreintes MAFP8800 / ECS088 au pilote spidev
+Before=fprintd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/ecs088/mafp8800-spidev.sh
+
+[Install]
+WantedBy=multi-user.target

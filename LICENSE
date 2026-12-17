@@ -1,0 +1,7 @@
+src/mafp8800.c and the scripts in this folder are distributed under the
+GNU Lesser General Public License, version 2.1 or (at your option) any later
+version, the same licence as libfprint.
+
+Full text: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+This software is provided "as is", without warranty of any kind.
