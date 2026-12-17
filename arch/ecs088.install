@@ -1,0 +1,13 @@
+post_install() {
+  systemctl daemon-reload
+  echo ">> Active le service :     sudo systemctl enable --now mafp8800-spidev"
+  echo ">> Puis :                  sudo systemctl restart fprintd && fprintd-enroll"
+  echo ">> Réétalonner le capteur : sudo rm /var/lib/fprint/mafp88_calibration"
+}
+post_upgrade() {
+  systemctl daemon-reload
+  echo ">> v4 : nouvel algorithme, les empreintes enregistrées avant doivent être refaites :"
+  echo ">>   sudo systemctl restart fprintd"
+  echo ">>   fprintd-delete \$USER && fprintd-enroll"
+  echo ">> Si /etc/ecs088.conf.pacnew existe : sudo mv /etc/ecs088.conf.pacnew /etc/ecs088.conf"
+}

@@ -1,0 +1,51 @@
+# libfprint + pilote Microarray ECS088 (ACPI MAFP8800, chipid 0x58) pour Unowhy Y13
+# Base : libfprint avec la merge request !580 (infrastructure SPI du MAFP8800),
+# dont le pilote FP36 est remplacé par le pilote ECS088.
+# Revenir en arrière : sudo pacman -S libfprint
+pkgname=libfprint-ecs088-git
+_pkgname=libfprint
+pkgver=1.94.100
+pkgrel=4
+options=(!debug)
+backup=(etc/ecs088.conf)
+pkgdesc="libfprint avec le pilote SPI Microarray ECS088 (MAFP8800, chipid 0x58)"
+arch=(x86_64)
+url="https://gitlab.freedesktop.org/libfprint/libfprint/-/merge_requests/580"
+license=(LGPL-2.1-or-later)
+depends=(glib2 libgusb libgudev nss pixman cairo openssl)
+makedepends=(git meson gobject-introspection)
+provides=("libfprint=${pkgver}" libfprint-2.so)
+conflicts=(libfprint libfprint-mafp8800-git)
+install=ecs088.install
+source=("git+https://gitlab.freedesktop.org/libfprint/libfprint.git"
+        mafp8800.c
+        mafp8800-spidev.sh
+        mafp8800-spidev.service
+        spidev-ecs088.conf
+        ecs088.conf)
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+prepare() {
+  cd "$_pkgname"
+  git fetch origin merge-requests/580/head:mafp8800
+  git checkout -f mafp8800
+  cp "$srcdir/mafp8800.c" libfprint/drivers/mafp8800.c
+}
+
+pkgver() {
+  cd "$_pkgname"
+  git describe --tags --long | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+  arch-meson "$_pkgname" build -Ddoc=false -Dgtk-examples=false -Dinstalled-tests=false
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+  install -Dm755 mafp8800-spidev.sh      "$pkgdir/usr/lib/ecs088/mafp8800-spidev.sh"
+  install -Dm644 mafp8800-spidev.service "$pkgdir/usr/lib/systemd/system/mafp8800-spidev.service"
+  install -Dm644 spidev-ecs088.conf      "$pkgdir/usr/lib/modprobe.d/spidev-ecs088.conf"
+  install -Dm644 ecs088.conf             "$pkgdir/etc/ecs088.conf"
+}
