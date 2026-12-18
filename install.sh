@@ -46,7 +46,7 @@ ids=" ${ID:-} ${ID_LIKE:-} "
 say "Installation des dépendances (${PRETTY_NAME:-distribution inconnue})"
 case "$ids" in
   *" arch "*|*" manjaro "*|*" endeavouros "*)
-    pacman -S --needed --noconfirm git meson ninja gcc pkgconf glib2 libgusb libgudev \
+    pacman -S --needed --noconfirm git meson ninja gcc pkgconf glib2 glib2-devel libgusb libgudev \
       nss pixman cairo openssl fprintd ;;
   *" debian "*|*" ubuntu "*)
     apt-get update

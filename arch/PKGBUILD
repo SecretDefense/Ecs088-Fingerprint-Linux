@@ -13,7 +13,7 @@ arch=(x86_64)
 url="https://gitlab.freedesktop.org/libfprint/libfprint/-/merge_requests/580"
 license=(LGPL-2.1-or-later)
 depends=(glib2 libgusb libgudev nss pixman cairo openssl)
-makedepends=(git meson gobject-introspection)
+makedepends=(git meson glib2-devel gobject-introspection)
 provides=("libfprint=${pkgver}" libfprint-2.so)
 conflicts=(libfprint libfprint-mafp8800-git)
 install=ecs088.install
